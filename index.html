@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Управление роботом</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <form id="ipForm" class="row">
+      <label for="ip">IP робота</label>
+      <input id="ip" placeholder="192.168.4.1" autocomplete="off" required>
+      <button>Подключить</button>
+    </form>
+    <div class="row">
+      <span id="status">Не подключено</span>
+      <button id="powerBtn">Энергосбережение: ?</button>
+    </div>
+  </header>
+
+  <main>
+    <p id="autoInfo" hidden></p>
+
+    <div class="video">
+      <img id="video" alt="" hidden>
+      <span id="noVideo">Нет видео</span>
+    </div>
+    <button id="photoBtn">Сделать фото (P)</button>
+
+    <div class="pad">
+      <button data-dir="forward" class="up">Вперёд (W)</button>
+      <button data-dir="left" class="left">Влево (A)</button>
+      <button id="stopBtn" class="stop">Стоп (пробел)</button>
+      <button data-dir="right" class="right">Вправо (D)</button>
+      <button data-dir="backward" class="down">Назад (S)</button>
+    </div>
+
+    <label class="speed">
+      Скорость
+      <input id="speed" type="range" min="0" max="255" value="150">
+      <output id="speedValue">150</output>
+    </label>
+
+    <div class="row">
+      <button id="autoOpen">Автономный режим</button>
+      <button id="filesOpen">Файлы робота</button>
+    </div>
+    <p id="message" role="status"></p>
+  </main>
+
+  <dialog id="autoDialog">
+    <h2>Автономный режим</h2>
+    <form id="autoForm">
+      <label>Длительность, мин (2–720) <input name="duration" type="number" min="2" max="720" required></label>
+      <label>Интервал, мин (1–60) <input name="interval" type="number" min="1" max="60" required></label>
+      <p class="error"></p>
+      <div class="row">
+        <button>Запустить</button>
+        <button type="button" data-close>Закрыть</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="filesDialog">
+    <h2>Файлы робота</h2>
+    <button id="listBtn">Получить список файлов</button>
+    <form id="filesForm">
+      <div id="fileList"></div>
+      <label>Или впишите названия, по одному в строке
+        <textarea id="manual" rows="3"></textarea>
+      </label>
+      <p class="error"></p>
+      <div class="row">
+        <button>Получить файлы</button>
+        <button type="button" data-close>Закрыть</button>
+      </div>
+    </form>
+    <ul id="received"></ul>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
